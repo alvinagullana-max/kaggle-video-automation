@@ -1,0 +1,25 @@
+name: Run Video Generator
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run-kaggle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Install Kaggle CLI
+        run: pip install kaggle
+
+      - name: Place Kaggle credentials
+        run: |
+          mkdir -p ~/.kaggle
+          cp kaggle.json ~/.kaggle/kaggle.json
+          chmod 600 ~/.kaggle/kaggle.json
+
+      - name: Run notebook
+        run: |
+          kaggle kernels pull YOUR_USERNAME/video-generator -p notebook
+          kaggle kernels push -p notebook
